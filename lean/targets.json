@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-203826-7AE5-LiWangGeneralizedWBasisOrthogonality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d",
+      "source": {
+        "revision": "109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+        "path": "README.md",
+        "sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 p. 8, Lemma 3 orthogonality and operator identity in its proof",
+        "prior_credit": "Li and Wang prove the orthogonality identity in Lemma 3 by Pauli anticommutation."
+      },
+      "reading": {
+        "en": {
+          "statement": "The signed operator satisfies $U_N^{(W)}U_N^{(W)\\dagger}=NI$ for $N\\ge3$, giving an orthogonal basis of columns.",
+          "title": "Orthogonality of the generalized W basis",
+          "value": "Verify the exact normalization of the basis used by the later stability predicates."
+        },
+        "zh": {
+          "statement": "当 $N\\ge3$ 时，原算符满足 $U_N^{(W)}U_N^{(W)\\dagger}=NI$，因而列向量构成正交基。",
+          "title": "广义 W 基的正交性",
+          "value": "核验后续稳定性命题所用基的准确归一化。"
+        }
+      }
+    }
+  }
 }
