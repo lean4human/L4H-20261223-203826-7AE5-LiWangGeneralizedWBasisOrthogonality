@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d",
-      "source": {
-        "revision": "109aa8094c299e9e90e6dc01292c4adc0a4fff99",
-        "path": "README.md",
-        "sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
-        "authors": [
-          "Mao-Sheng Li",
-          "Yan-Ling Wang"
-        ],
-        "locator": "§5 p. 8, Lemma 3 orthogonality and operator identity in its proof",
-        "prior_credit": "Li and Wang prove the orthogonality identity in Lemma 3 by Pauli anticommutation."
-      },
       "reading": {
         "en": {
           "statement": "The signed operator satisfies $U_N^{(W)}U_N^{(W)\\dagger}=NI$ for $N\\ge3$, giving an orthogonal basis of columns.",
@@ -36,7 +23,44 @@
           "title": "广义 W 基的正交性",
           "value": "核验后续稳定性命题所用基的准确归一化。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+        "correspondence": {
+          "conclusion": "For at least three qubits the operator times its adjoint equals the identity scaled by the number of qubits.",
+          "correspondence": "The displayed definition or claim is represented in its actual finite coordinates.",
+          "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+          "hypotheses": "At least three qubits. Use the unnormalized signed Pauli sum from the source.",
+          "reviewer": "site-review-3I-pcFdEHEsxCDA_nCTRSuC4zbVe-WYHPPdtBv6W5sc",
+          "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+          "source_statement": "For at least three qubits the operator times its adjoint equals the identity scaled by the number of qubits."
+        },
+        "dependencies": "Create the first claim of Lemma 3 as a written result. The source's anticommutation calculation establishes the unnormalized operator identity, and this target retains its scale N. It is the orthogonality part underlying 02 and certifies the basis convention of 09. The paper-audit replay recorded exact strict exit 0 and a Mathesis file-target pass.",
+        "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+        "evidence": {
+          "audit_sha256": "db9821eddfbe50dc2df0f9a14e2bee2c26adae66148f4062a9eb79fb983aad2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb9265c0d3e51f35d520ff1a2f56b1c23b7ae52bb29ad41df30987d9d8db89a4"
+        },
+        "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+        "preparer": "site-publication-109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+        "reviewer": "site-review-3I-pcFdEHEsxCDA_nCTRSuC4zbVe-WYHPPdtBv6W5sc",
+        "source_sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
+        "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d"
+      },
+      "source": {
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 p. 8, Lemma 3 orthogonality and operator identity in its proof",
+        "path": "README.md",
+        "prior_credit": "Li and Wang prove the orthogonality identity in Lemma 3 by Pauli anticommutation.",
+        "revision": "109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+        "sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983"
+      },
+      "state": "ready",
+      "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d"
     }
   }
 }
