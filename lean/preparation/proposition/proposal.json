@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a unitary matrix up to a constant",
+      "id": "s5-06",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+  "reading": {
+    "en": {
+      "contribution": "Verify the exact normalization of the basis used by the later stability predicates.",
+      "credit": "Li and Wang prove the orthogonality identity in Lemma 3 by Pauli anticommutation.",
+      "motivation": "Establish the orthogonal basis and exact common column normalization for arbitrary numbers of qubits in the source range.",
+      "statement": "The signed operator satisfies $U_N^{(W)}U_N^{(W)\\dagger}=NI$ for $N\\ge3$, giving an orthogonal basis of columns.",
+      "title": "Orthogonality of the generalized W basis"
+    },
+    "zh": {
+      "contribution": "核验后续稳定性命题所用基的准确归一化。",
+      "credit": "Li 与 Wang 在引理 3 以 Pauli 反对易证明。",
+      "motivation": "在原文量子比特数范围内，建立正交基及其准确的共同列范数。",
+      "statement": "当 $N\\ge3$ 时，原算符满足 $U_N^{(W)}U_N^{(W)\\dagger}=NI$，因而列向量构成正交基。",
+      "title": "广义 W 基的正交性"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE5-LiWangGeneralizedWBasisOrthogonality",
+  "review_scope": {
+    "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+    "correspondence": {
+      "conclusion": "For at least three qubits the operator times its adjoint equals the identity scaled by the number of qubits.",
+      "correspondence": "The displayed definition or claim is represented in its actual finite coordinates.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "At least three qubits. Use the unnormalized signed Pauli sum from the source.",
+      "reviewer": "site-review-3I-pcFdEHEsxCDA_nCTRSuC4zbVe-WYHPPdtBv6W5sc",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "For at least three qubits the operator times its adjoint equals the identity scaled by the number of qubits."
+    },
+    "dependencies": "Create the first claim of Lemma 3 as a written result. The source's anticommutation calculation establishes the unnormalized operator identity, and this target retains its scale N. It is the orthogonality part underlying 02 and certifies the basis convention of 09. The paper-audit replay recorded exact strict exit 0 and a Mathesis file-target pass.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+    "reviewer": "site-review-3I-pcFdEHEsxCDA_nCTRSuC4zbVe-WYHPPdtBv6W5sc",
+    "source_sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
+    "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 p. 8, Lemma 3 orthogonality and operator identity in its proof",
+    "path": "README.md",
+    "prior_credit": "Li and Wang prove the orthogonality identity in Lemma 3 by Pauli anticommutation.",
+    "revision": "109aa8094c299e9e90e6dc01292c4adc0a4fff99",
+    "sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983"
+  },
+  "source_digest": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
+  "sources": {
+    "README.md": {
+      "sha256": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev LiWangW_Label (n : ℕ) := Fin n → Bool\n\ndef LiWangW_flip {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : LiWangW_Label n :=\n  fun i => if i = j then !(x i) else x i\n\ndef LiWangW_prefix {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i < j ∧ x i = true).card\n\nnoncomputable def LiWangW_column {n : ℕ} (x y : LiWangW_Label n) : ℂ :=\n  ∑ j : Fin n, if y = LiWangW_flip j x then (-1 : ℂ) ^ LiWangW_prefix j x else 0\n\n/-- Li–Wang Lemma 3 orthogonality, with the printed column scale retained. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (_ : 3 ≤ n) (x y : LiWangW_Label n),\n    (∑ a : LiWangW_Label n, LiWangW_column a x * star (LiWangW_column a y)) =\n      if x = y then (n : ℂ) else 0\n\n",
+    "state": "preparing",
+    "target_digest": "768b43acae6a266b5cc5acff3730acad3b4b0ea67034e92327ea851c5c63eb2d"
+  },
+  "target_id": "proposition"
+}
