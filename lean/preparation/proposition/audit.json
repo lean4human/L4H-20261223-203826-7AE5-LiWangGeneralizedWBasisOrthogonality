@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to three each column has squared norm three. Since n is positive, the square operator is invertible and its columns also have Gram matrix n times the identity.",
+      "clause": "s5-06",
+      "conclusion": "The diagonal entry is n since each row has n coefficients of magnitude one. Off-diagonal contributions cancel by the source's pairwise anticommutator computation.",
+      "definitions": "The signed coordinate function is the matrix entry U at row x and column a. Conjugating the second entry gives precisely the adjoint product rather than a different order of factors.",
+      "dependencies": "The tensor coefficient identity and the printed relation XZ equals negative ZX justify pairwise cancellation. The finite square-matrix argument transfers the row result to columns.",
+      "hypotheses": "The domain is exactly the printed N-qubit range; the unnormalized Pauli words are Hermitian involutions and all distinct pairs anticommute.",
+      "nonvacuity": "The bit-string basis has cardinality two to the n; taking x equal to y imposes a nonzero right side, so a zero or merely orthogonal subfamily cannot satisfy it.",
+      "quantifiers": "The formula holds for every n at least three and each ordered pair of row labels x and y; its finite sum ranges over all input labels a.",
+      "scope_and_credit": "The source proves the exact scale in Lemma 3 on p. 8. The submission correctly treats this as a source-proved result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb9265c0d3e51f35d520ff1a2f56b1c23b7ae52bb29ad41df30987d9d8db89a4",
+  "repository": "lean4human/L4H-20261223-203826-7AE5-LiWangGeneralizedWBasisOrthogonality",
+  "reviewer_operation": "site-review-3I-pcFdEHEsxCDA_nCTRSuC4zbVe-WYHPPdtBv6W5sc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target checks each entry of the displayed operator product U times its adjoint in Lemma 3. All rows and columns are indexed by the complete bit-string basis, so the equality with n times the identity implies the full orthogonality assertion.",
+  "source_digest": "915875eb5e87294e11f99b6d45359402d4e72a7c8d5e48f2b0aa726b23748983",
+  "target_id": "proposition"
+}
